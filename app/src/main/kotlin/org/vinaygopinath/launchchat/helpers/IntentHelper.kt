@@ -1,6 +1,7 @@
 package org.vinaygopinath.launchchat.helpers
 
 import android.content.Intent
+import android.net.Uri
 import androidx.annotation.VisibleForTesting
 import androidx.core.net.toUri
 import org.vinaygopinath.launchchat.Constants
@@ -118,7 +119,8 @@ class IntentHelper @Inject constructor() {
         return template
             .replace(PLACEHOLDER_PHONE_NUMBER, phoneNumber.orEmpty())
             .replace(PLACEHOLDER_USERNAME, username.orEmpty())
-            .replace(PLACEHOLDER_MESSAGE, message.orEmpty())
+            // Encoded so that characters like & and # stay part of the message instead of ending it
+            .replace(PLACEHOLDER_MESSAGE, Uri.encode(message.orEmpty()))
     }
 
     private fun formatPhoneNumber(phoneNumber: String, format: ChatApp.PhoneNumberFormat): String {
