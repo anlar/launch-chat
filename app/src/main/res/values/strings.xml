@@ -6,7 +6,8 @@
     <string name="button_open_whatsapp_description">Open with WhatsApp</string>
     <string name="button_open_signal_description">Open with Signal</string>
     <string name="button_open_telegram_description">Open with Telegram</string>
-    <string name="input_hint_phone_number">Phone number with country code</string>
+    <string name="input_hint_phone_number">Phone number or username</string>
+    <string name="input_placeholder_phone_number">+1 555 123 4567</string>
     <string name="input_hint_message">(Optional) Message</string>
     <string name="label_share">Open phone number</string>
     <string name="label_share_contact">Open contact</string>
@@ -24,6 +25,7 @@
     <string name="button_choose_from_contacts">Choose from contacts</string>
 
     <string name="button_paste_from_clipboard_description">Paste from clipboard</string>
+    <string name="button_clear_phone_number_description">Clear phone number or username</string>
     <string name="label_contacts_shortcut">Contacts</string>
 
     <string name="main_menu_item_about">About</string>
