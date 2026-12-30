@@ -70,6 +70,7 @@ data class ChatApp(
         const val PREDEFINED_CHAT_APP_WHATSAPP_BUSINESS_NAME = "WhatsApp Business"
         const val PREDEFINED_CHAT_APP_SIGNAL_NAME = "Signal"
         const val PREDEFINED_CHAT_APP_TELEGRAM_NAME = "Telegram"
+        const val PREDEFINED_CHAT_APP_VIBER_NAME = "Viber"
         const val PREDEFINED_CHAT_APP_SMS_NAME = "SMS"
         const val PREDEFINED_CHAT_APP_PHONE_CALL_NAME = "Phone Call"
 
@@ -141,6 +142,24 @@ data class ChatApp(
                     position = 3
                 ),
                 ChatApp(
+                    name = PREDEFINED_CHAT_APP_VIBER_NAME,
+                    identifierType = IdentifierType.PHONE_NUMBER_ONLY,
+                    launchType = LaunchType.BOTH_URL_AND_INTENT,
+                    intentPackageSelection = "com.viber.voip",
+                    phoneNumberLaunchIntent = "viber://chat?number=%2B[phone-number]&draft=[message]",
+                    phoneNumberLaunchUrl = "https://viber.me/[phone-number]?draft=[message]",
+                    usernameLaunchIntent = null,
+                    usernameLaunchUrl = null,
+                    isPredefined = true,
+                    isEnabled = false,
+                    createdAt = currentTime,
+                    deletedAt = null,
+                    // viber.me takes the number without "+", while the viber:// template adds it itself
+                    // as %2B, since a raw "+" in a query decodes to a space
+                    phoneNumberFormat = PhoneNumberFormat.WITHOUT_PLUS_PREFIX,
+                    position = 4
+                ),
+                ChatApp(
                     name = PREDEFINED_CHAT_APP_SMS_NAME,
                     identifierType = IdentifierType.PHONE_NUMBER_ONLY,
                     launchType = LaunchType.INTENT_ONLY,
@@ -154,7 +173,7 @@ data class ChatApp(
                     createdAt = currentTime,
                     deletedAt = null,
                     phoneNumberFormat = PhoneNumberFormat.RAW,
-                    position = 4
+                    position = 5
                 ),
                 ChatApp(
                     name = PREDEFINED_CHAT_APP_PHONE_CALL_NAME,
@@ -170,7 +189,7 @@ data class ChatApp(
                     createdAt = currentTime,
                     deletedAt = null,
                     phoneNumberFormat = PhoneNumberFormat.RAW,
-                    position = 5
+                    position = 6
                 )
             )
         }
