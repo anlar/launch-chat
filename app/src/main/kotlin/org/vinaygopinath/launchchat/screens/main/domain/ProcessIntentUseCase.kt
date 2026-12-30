@@ -158,9 +158,10 @@ class ProcessIntentUseCase @Inject constructor(
         intent: Intent,
         source: Source = Source.TEL
     ): ExtractedContent {
+        // Links are often percent-encoded: browsers turn spaces into %20, Uri.fromParts turns + into %2B
         return ExtractedContent.Result(
             source = source,
-            phoneNumbers = listOf(text.substring(TEL_SCHEME.length).trim()),
+            phoneNumbers = listOf(Uri.decode(text.substring(TEL_SCHEME.length)).trim()),
             rawContent = intent.toUri(0)
         )
     }
@@ -198,7 +199,8 @@ class ProcessIntentUseCase @Inject constructor(
     private fun getPhoneNumbersFromMessageLink(dataWithoutScheme: String): List<String> {
         // See Kotlin playground for testing: https://pl.kotl.in/4CyPvWiDJ
         val phoneNumberFullString = dataWithoutScheme.split("?")
-        return phoneNumberFullString.first().split(",").map { it.trim() }
+        // Decoded before splitting, since Uri.fromParts encodes the separating commas too
+        return Uri.decode(phoneNumberFullString.first()).split(",").map { it.trim() }
     }
 
     private fun getMessageFromMessageLink(dataWithoutScheme: String): String {

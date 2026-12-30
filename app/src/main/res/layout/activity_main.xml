@@ -24,8 +24,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentTop="true"
-                android:layout_marginBottom="0dp"
-                android:hint="@string/input_hint_phone_number">
+                android:layout_marginBottom="@dimen/open_button_layout_vertical_padding"
+                android:hint="@string/input_hint_phone_number"
+                app:endIconMode="custom"
+                app:errorIconDrawable="@null"
+                app:placeholderText="@string/input_placeholder_phone_number"
+                app:startIconContentDescription="@string/button_choose_from_contacts"
+                app:startIconDrawable="@drawable/ic_contact">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/phone_number_input"
@@ -36,52 +41,14 @@
                     android:minLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/choose_from_contacts_button"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/phone_number_input_layout"
-                android:layout_alignEnd="@id/phone_number_input_layout"
-                android:contentDescription="@string/button_choose_from_contacts"
-                android:tooltipText="@string/button_choose_from_contacts"
-                app:icon="@drawable/ic_contact"
-                tools:targetApi="o" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/paste_from_clipboard_button"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/phone_number_input_layout"
-                android:layout_toStartOf="@id/choose_from_contacts_button"
-                android:contentDescription="@string/button_paste_from_clipboard_description"
-                android:tooltipText="@string/button_paste_from_clipboard_description"
-                app:icon="@drawable/ic_clipboard_paste"
-                tools:targetApi="o" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/open_button_card"
-                style="@style/Widget.Material3.CardView.Elevated"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/paste_from_clipboard_button"
-                android:layout_marginBottom="@dimen/open_button_layout_vertical_padding">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/chat_app_button_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingVertical="@dimen/open_button_layout_vertical_padding"
-                    android:clipToPadding="false" />
-            </com.google.android.material.card.MaterialCardView>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/message_input_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/open_button_card"
-                android:hint="@string/input_hint_message">
+                android:layout_below="@id/phone_number_input_layout"
+                android:layout_marginBottom="@dimen/open_button_layout_vertical_padding"
+                android:hint="@string/input_hint_message"
+                app:endIconMode="clear_text">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/message_input"
@@ -89,15 +56,30 @@
                     android:layout_height="wrap_content"
                     android:importantForAutofill="no"
                     android:inputType="textCapSentences|textMultiLine"
-                    android:lines="4" />
+                    android:maxLines="6" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/open_button_card"
+                style="@style/Widget.Material3.CardView.Elevated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/message_input_layout">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/chat_app_button_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/open_button_list_padding"
+                    android:clipToPadding="false" />
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/history_title"
                 style="@style/TextAppearance.Material3.TitleMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/message_input_layout"
+                android:layout_below="@id/open_button_card"
                 android:paddingTop="@dimen/activity_vertical_margin"
                 android:text="@string/label_history" />
 

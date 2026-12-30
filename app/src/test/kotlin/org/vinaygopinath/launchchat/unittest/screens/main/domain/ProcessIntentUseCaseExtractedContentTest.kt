@@ -176,6 +176,30 @@ class ProcessIntentUseCaseExtractedContentTest {
         }
 
     @Test
+    fun `returns decoded phone number from percent-encoded tel scheme URI`() = runTest {
+        val intent = mock<Intent>().apply {
+            whenever(action).thenReturn(Intent.ACTION_VIEW)
+            whenever(dataString).thenReturn("tel:%2B49%2030%201234567")
+            whenever(toUri(0)).thenReturn("some-uri")
+        }
+        val result = useCase.execute(intent, contentResolver).extractedContent
+        assertThat((result as ProcessIntentUseCase.ExtractedContent.Result).phoneNumbers)
+            .containsExactly("+49 30 1234567")
+    }
+
+    @Test
+    fun `returns decoded phone numbers from percent-encoded sms scheme URI`() = runTest {
+        val intent = mock<Intent>().apply {
+            whenever(action).thenReturn(Intent.ACTION_VIEW)
+            whenever(dataString).thenReturn("sms:%2B4930123456%2C%2B4930654321")
+            whenever(toUri(0)).thenReturn("some-uri")
+        }
+        val result = useCase.execute(intent, contentResolver).extractedContent
+        assertThat((result as ProcessIntentUseCase.ExtractedContent.Result).phoneNumbers)
+            .containsExactly("+4930123456", "+4930654321")
+    }
+
+    @Test
     fun `returns possible result when data is of unknown scheme (View action)`() = runTest {
         val dataString = "some-data-string-with-possible-phone-number-88362522-and-other-text"
         val uri = "some-uri"

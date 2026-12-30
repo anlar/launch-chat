@@ -12,7 +12,6 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
@@ -34,7 +33,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
+import com.google.android.flexbox.FlexDirection
+import com.google.android.flexbox.FlexWrap
+import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textview.MaterialTextView
@@ -162,6 +163,7 @@ class MainActivity : AppCompatActivity() {
         historyListView = findViewById(R.id.history_list)
         phoneNumberInput.addTextChangedListener(
             afterTextChanged = {
+                updatePhoneNumberEndIcon()
                 if (phoneNumberInput.isFocused) {
                     return@addTextChangedListener
                 }
@@ -180,18 +182,16 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         }
-        findViewById<MaterialButton>(R.id.paste_from_clipboard_button).setOnClickListener {
-            val content = clipboardHelper.readClipboardContent()
-            if (content is ClipboardHelper.ClipboardContent.ClipboardData) {
-                phoneNumberInput.setText(content.content)
-            }
-        }
-        findViewById<View>(R.id.choose_from_contacts_button).setOnClickListener {
+        updatePhoneNumberEndIcon()
+        phoneNumberInputLayout.setStartIconOnClickListener {
             checkContactsPermissionAndLaunchPicker()
         }
         chatAppButtonList = findViewById(R.id.chat_app_button_list)
         with(chatAppButtonList) {
-            layoutManager = LinearLayoutManager(this@MainActivity, LinearLayoutManager.HORIZONTAL, false)
+            layoutManager = FlexboxLayoutManager(this@MainActivity).apply {
+                flexDirection = FlexDirection.ROW
+                flexWrap = FlexWrap.WRAP
+            }
             adapter = chatAppButtonAdapter
         }
         historyViewAllButton = findViewById(R.id.history_view_all)
@@ -420,6 +420,31 @@ class MainActivity : AppCompatActivity() {
             }
             .setNeutralButton(R.string.replace_input_neutral_button, null)
             .show()
+    }
+
+    /**
+     * The phone number field has one end icon: paste while it's empty, clear once it has text.
+     * Pasting sets the text directly, since the empty field's phone input type would filter out
+     * letters, and with them usernames
+     */
+    private fun updatePhoneNumberEndIcon() {
+        if (phoneNumberInput.text.isNullOrEmpty()) {
+            phoneNumberInputLayout.setEndIconDrawable(R.drawable.ic_clipboard_paste)
+            phoneNumberInputLayout.setEndIconContentDescription(R.string.button_paste_from_clipboard_description)
+            phoneNumberInputLayout.setEndIconOnClickListener {
+                val content = clipboardHelper.readClipboardContent()
+                if (content is ClipboardHelper.ClipboardContent.ClipboardData) {
+                    phoneNumberInput.setText(content.content)
+                }
+            }
+        } else {
+            phoneNumberInputLayout.setEndIconDrawable(R.drawable.ic_clear)
+            phoneNumberInputLayout.setEndIconContentDescription(R.string.button_clear_phone_number_description)
+            phoneNumberInputLayout.setEndIconOnClickListener {
+                phoneNumberInput.text = null
+                phoneNumberInputLayout.error = null
+            }
+        }
     }
 
     private fun updatePhoneNumberInputType() {

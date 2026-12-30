@@ -2,11 +2,13 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <Preference
+        app:iconSpaceReserved="false"
         app:key="@string/pref_manage_chat_apps_key"
         app:title="@string/pref_manage_chat_apps_title"
         app:summary="@string/pref_manage_chat_apps_summary" />
 
     <SwitchPreferenceCompat
+        app:iconSpaceReserved="false"
         app:key="@string/pref_activity_history_key"
         app:title="@string/pref_activity_history_title"
         app:defaultValue="true"
@@ -14,12 +16,14 @@
         app:summaryOff="@string/pref_activity_history_off_description" />
 
     <DropDownPreference
+        app:iconSpaceReserved="false"
         app:key="@string/pref_missing_country_code_action_key"
         app:title="@string/pref_missing_country_code_action_title"
         app:entries="@array/pref_missing_country_code_action_entries"
         android:entryValues="@array/pref_missing_country_code_action_entry_values" />
 
     <org.vinaygopinath.launchchat.screens.settings.IntPreference
+        app:iconSpaceReserved="false"
         app:isPreferenceVisible="false"
         app:key="@string/pref_default_country_code_key"
         app:title="@string/pref_default_country_code_title"

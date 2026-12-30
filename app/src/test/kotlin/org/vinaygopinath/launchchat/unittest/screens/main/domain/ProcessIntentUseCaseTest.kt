@@ -6,11 +6,13 @@ import android.content.Intent
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import org.robolectric.RobolectricTestRunner
 import org.vinaygopinath.launchchat.factories.SettingsFactory
 import org.vinaygopinath.launchchat.models.Activity
 import org.vinaygopinath.launchchat.models.Activity.Source
@@ -21,6 +23,7 @@ import org.vinaygopinath.launchchat.screens.main.domain.ProcessIntentUseCase.Ext
 import org.vinaygopinath.launchchat.utils.DateUtils
 import java.time.Instant
 
+@RunWith(RobolectricTestRunner::class)
 class ProcessIntentUseCaseTest {
     private val getSettingsUseCase = mock<GetSettingsUseCase>()
     private val activityRepository = mock<ActivityRepository>()

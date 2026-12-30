@@ -43,9 +43,15 @@ class ChatAppListActivity : AppCompatActivity() {
                 override fun onEnabledToggled(chatApp: ChatApp, isEnabled: Boolean) {
                     viewModel.toggleEnabled(chatApp, isEnabled)
                 }
+
+                override fun onStartDrag(viewHolder: RecyclerView.ViewHolder) {
+                    itemTouchHelper.startDrag(viewHolder)
+                }
             }
         )
     }
+
+    private val itemTouchHelper = ItemTouchHelper(createItemTouchHelperCallback())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -83,7 +89,6 @@ class ChatAppListActivity : AppCompatActivity() {
             DividerItemDecoration(this, linearLayoutManager.orientation)
         )
 
-        val itemTouchHelper = ItemTouchHelper(createItemTouchHelperCallback())
         itemTouchHelper.attachToRecyclerView(recyclerView)
     }
 
