@@ -8,6 +8,11 @@
     <dimen name="padding_small">4dp</dimen>
 
     <dimen name="open_button_layout_vertical_padding">10dp</dimen>
+    <!-- Buttons have a 4dp vertical inset, so a matching horizontal margin and this padding leave
+         8dp between buttons, rows and the card edge -->
+    <dimen name="open_button_list_padding">4dp</dimen>
     <dimen name="open_button_margin">10dp</dimen>
     <dimen name="chat_app_button_margin">4dp</dimen>
+    <!-- Matches the 16dp icon side, the icon button style uses 24dp here -->
+    <dimen name="chat_app_button_padding_right">16dp</dimen>
 </resources>

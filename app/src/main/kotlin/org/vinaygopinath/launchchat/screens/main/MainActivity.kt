@@ -34,6 +34,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.flexbox.FlexDirection
+import com.google.android.flexbox.FlexWrap
+import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -191,7 +194,10 @@ class MainActivity : AppCompatActivity() {
         }
         chatAppButtonList = findViewById(R.id.chat_app_button_list)
         with(chatAppButtonList) {
-            layoutManager = LinearLayoutManager(this@MainActivity, LinearLayoutManager.HORIZONTAL, false)
+            layoutManager = FlexboxLayoutManager(this@MainActivity).apply {
+                flexDirection = FlexDirection.ROW
+                flexWrap = FlexWrap.WRAP
+            }
             adapter = chatAppButtonAdapter
         }
         historyViewAllButton = findViewById(R.id.history_view_all)

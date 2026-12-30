@@ -92,6 +92,7 @@ dependencies {
     implementation(libs.activity)
 
     implementation(libs.material)
+    implementation(libs.flexbox)
     implementation(libs.core)
     implementation(libs.kotlin)
     testFixturesImplementation(libs.kotlin)

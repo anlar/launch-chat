@@ -72,7 +72,7 @@
                     android:id="@+id/chat_app_button_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="@dimen/open_button_layout_vertical_padding"
+                    android:padding="@dimen/open_button_list_padding"
                     android:clipToPadding="false" />
             </com.google.android.material.card.MaterialCardView>
 
