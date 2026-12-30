@@ -1,6 +1,8 @@
 package org.vinaygopinath.launchchat.screens.chatapps
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -28,11 +30,22 @@ class ChatAppListAdapter(
         holder.bind(getItem(position))
     }
 
+    // The drag handle only starts a drag, so there's no click for accessibility services to perform
+    @SuppressLint("ClickableViewAccessibility")
     inner class ChatAppViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val iconView: ImageView = view.findViewById(R.id.chat_app_icon)
         private val nameView: MaterialTextView = view.findViewById(R.id.chat_app_name)
         private val subtitleView: MaterialTextView = view.findViewById(R.id.chat_app_subtitle)
         private val enabledSwitch: MaterialSwitch = view.findViewById(R.id.chat_app_enabled_switch)
+
+        init {
+            view.findViewById<View>(R.id.chat_app_drag_handle).setOnTouchListener { _, event ->
+                if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                    listener.onStartDrag(this)
+                }
+                false
+            }
+        }
 
         fun bind(chatApp: ChatApp) {
             iconView.setImageDrawable(chatAppHelper.getIconDrawable(chatApp))
@@ -73,5 +86,6 @@ class ChatAppListAdapter(
     interface ChatAppListAdapterListener {
         fun onClick(chatApp: ChatApp)
         fun onEnabledToggled(chatApp: ChatApp, isEnabled: Boolean)
+        fun onStartDrag(viewHolder: RecyclerView.ViewHolder)
     }
 }

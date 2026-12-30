@@ -8,12 +8,23 @@
     android:paddingVertical="@dimen/padding_small">
 
     <ImageView
+        android:id="@+id/chat_app_drag_handle"
+        android:layout_width="24dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_drag_handle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
         android:id="@+id/chat_app_icon"
         android:layout_width="40dp"
         android:layout_height="40dp"
+        android:layout_marginStart="@dimen/padding_medium"
         android:contentDescription="@string/chat_app_list_icon_description"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/chat_app_drag_handle"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_chat_app_default" />
 
