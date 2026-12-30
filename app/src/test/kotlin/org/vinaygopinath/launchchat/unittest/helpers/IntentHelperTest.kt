@@ -29,4 +29,16 @@ class IntentHelperTest {
         assertThat(intents.appIntent?.dataString).endsWith("&text=Fish%20%26%20Chips%20%231")
         assertThat(intents.urlIntent?.dataString).endsWith("?text=Fish%20%26%20Chips%20%231")
     }
+
+    @Test
+    fun `builds the Viber chat URIs with the expected plus prefix`() {
+        val viber = ChatApp.getPredefinedChatApps(dateUtils)
+            .first { it.name == ChatApp.PREDEFINED_CHAT_APP_VIBER_NAME }
+
+        val intents = intentHelper.getChatAppIntentsForPhoneNumber(viber, "+491234567", "Hi")
+
+        assertThat(intents.appIntent?.dataString).isEqualTo("viber://chat?number=%2B491234567&draft=Hi")
+        assertThat(intents.appIntent?.`package`).isEqualTo("com.viber.voip")
+        assertThat(intents.urlIntent?.dataString).isEqualTo("https://viber.me/491234567?draft=Hi")
+    }
 }

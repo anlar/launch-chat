@@ -33,6 +33,7 @@ data class Action(
         SIGNAL,
         TELEGRAM,
         WHATSAPP_BUSINESS,
+        VIBER,
         SMS,
         PHONE_CALL,
         OTHER;
@@ -44,6 +45,7 @@ data class Action(
                     ChatApp.PREDEFINED_CHAT_APP_WHATSAPP_BUSINESS_NAME -> WHATSAPP_BUSINESS
                     ChatApp.PREDEFINED_CHAT_APP_SIGNAL_NAME -> SIGNAL
                     ChatApp.PREDEFINED_CHAT_APP_TELEGRAM_NAME -> TELEGRAM
+                    ChatApp.PREDEFINED_CHAT_APP_VIBER_NAME -> VIBER
                     ChatApp.PREDEFINED_CHAT_APP_SMS_NAME -> SMS
                     ChatApp.PREDEFINED_CHAT_APP_PHONE_CALL_NAME -> PHONE_CALL
                     else -> OTHER
